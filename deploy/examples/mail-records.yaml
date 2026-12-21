@@ -1,0 +1,27 @@
+# Mail records of a zone as an ExternalDNS DNSEndpoint (source "crd").
+apiVersion: externaldns.k8s.io/v1alpha1
+kind: DNSEndpoint
+metadata:
+  name: mail-example-net
+spec:
+  endpoints:
+    - dnsName: example.net
+      recordType: MX
+      targets: ["10 mail.example.org"]
+    - dnsName: example.net
+      recordType: TXT
+      targets: ["v=spf1 include:_spf.example.org -all"]
+    - dnsName: _dmarc.example.net
+      recordType: TXT
+      targets: ["v=DMARC1; p=reject; rua=mailto:dmarc@example.net"]
+    # DKIM delegated to the mail provider ...
+    - dnsName: sel1._domainkey.example.net
+      recordType: CNAME
+      targets: ["key1.provider.example"]
+    # ... or a key of your own; long values may also be split: '"first 255 bytes" "rest"'
+    - dnsName: sel2._domainkey.example.net
+      recordType: TXT
+      targets: ["v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA..."]
+    - dnsName: _imaps._tcp.example.net
+      recordType: SRV
+      targets: ["0 1 993 imap.example.org"]

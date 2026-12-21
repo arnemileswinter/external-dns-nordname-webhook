@@ -1,0 +1,10 @@
+name: Feature request
+description: A record type, setting or behaviour you need
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need, and why?
+    validations:
+      required: true

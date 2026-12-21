@@ -1,0 +1,44 @@
+# Values for the ExternalDNS Helm chart (https://kubernetes-sigs.github.io/external-dns/).
+# Replace example.com / example.net with your NordName zones and pin the image tag.
+provider:
+  name: webhook
+  webhook:
+    image:
+      repository: ghcr.io/arnemileswinter/external-dns-nordname-webhook
+      tag: v0.1.0
+    env:
+      - name: DOMAIN_FILTER
+        value: example.com,example.net
+      - name: NORDNAME_API_KEY_FILE
+        value: /var/run/secrets/nordname/api-key
+    extraVolumeMounts:
+      - name: nordname-api
+        mountPath: /var/run/secrets/nordname
+        readOnly: true
+    livenessProbe:
+      httpGet:
+        path: /healthz
+    readinessProbe:
+      httpGet:
+        path: /readyz
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        memory: 64Mi
+
+extraVolumes:
+  - name: nordname-api
+    secret:
+      secretName: nordname-api
+
+domainFilters: [example.com, example.net]
+
+# "sync" also deletes records whose resources are gone; "upsert-only" never deletes.
+policy: sync
+txtOwnerId: my-cluster
+
+# Watch DNSEndpoint resources too (the chart installs their CRD), and manage mail record types.
+sources: [service, ingress, crd]
+managedRecordTypes: [A, AAAA, CNAME, TXT, MX, SRV, CAA]

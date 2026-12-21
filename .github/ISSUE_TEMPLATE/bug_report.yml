@@ -1,0 +1,38 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste your NordName API key. Remove it from logs before you paste them.
+  - type: input
+    id: version
+    attributes:
+      label: Webhook version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: externaldns
+    attributes:
+      label: ExternalDNS version
+      placeholder: v0.24.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: The records or resources involved
+      description: The DNSEndpoint, Ingress or Service, and the records you see in NordName.
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs of the webhook and ExternalDNS (LOG_LEVEL=debug helps)
+      render: text
