@@ -4,6 +4,13 @@ All notable changes are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-21
+
+### Security
+
+- Build with Go 1.27.5 (GO-2026-7038 and other standard library fixes).
+- golang.org/x/net v0.64.0 (GO-2026-7051).
+
 ## [Unreleased]
 
 ### Added
